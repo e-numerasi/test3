@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Numerasi - Operasi & Solusi Pertidaksamaan Linear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 min-h-screen">
+    
+    <div id="app" class="p-4"></div>
+
+    <script>
+        // ===== KONFIGURASI - GANTI URL INI DENGAN URL GOOGLE APPS SCRIPT ANDA =====
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwD4zatiqL7IeMv-1qwa93fc16iQ5uend4s4Foz0XeOPpjbdxTdTkFPuXOrty9p28o/exec';
+        // ===========================================================================
+
+        const soalData = {
+            level1: {
+                title: "Level 1: Pemula",
+                subtitle: "Operasi Dasar & Perubahan Tanda Pertidaksamaan",
+                waktu: 1200,
+                soal: [
+                    {
+                        pertanyaan: "Seorang siswa memiliki uang saku (x) minimal Rp50.000. Jika ditulis dalam pertidaksamaan: x ≥ 50000. Ketika kedua ruas dikalikan -1, pertidaksamaan menjadi:",
+                        pilihan: [
+                            "-x ≥ -50000",
+                            "-x ≤ -50000 (tanda berubah)",
+                            "-x > -50000",
+                            "x ≤ 50000"
+                        ],
+                        jawaban: 1
+                    },
+                    {
+                        pertanyaan: "Toko buku memberikan diskon jika pembelian (x rupiah) kurang dari Rp100.000, ditulis x < 100000. Jika pertidaksamaan ini dibagi -1000, maka hasil yang benar adalah:",
+                        pilihan: [
+                            "-x/1000 < -100",
+                            "-x/1000 ≤ -100",
+                            "-x/1000 > -100 (tanda berubah karena dibagi bilangan negatif)",
+                            "x/1000 < 100"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Suhu di ruangan (T) harus lebih dari 20°C, ditulis T > 20. Jika diubah ke skala berbeda dengan operasi -T, maka pertidaksamaan menjadi:",
+                        pilihan: [
+                            "-T > -20",
+                            "-T ≥ -20",
+                            "-T < -20 (tanda berbalik)",
+                            "-T ≤ -20"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Sebuah lift memiliki kapasitas maksimal (w) 800 kg, ditulis w ≤ 800. Jika kedua ruas ditambah 200, pertidaksamaan menjadi:",
+                        pilihan: [
+                            "w + 200 > 1000",
+                            "w + 200 ≥ 1000",
+                            "w + 200 < 1000",
+                            "w + 200 ≤ 1000 (tanda tetap)"
+                        ],
+                        jawaban: 3
+                    },
+                    {
+                        pertanyaan: "Harga laptop (x) maksimal Rp8.000.000, ditulis x ≤ 8000000. Jika kedua ruas dikurangi 2.000.000, maka:",
+                        pilihan: [
+                            "x - 2000000 ≤ 6000000 (tanda tetap)",
+                            "x - 2000000 ≥ 6000000",
+                            "x - 2000000 < 6000000",
+                            "x - 2000000 > 6000000"
+                        ],
+                        jawaban: 0
+                    },
+                    {
+                        pertanyaan: "Kecepatan mobil (v) minimal 60 km/jam di jalan tol, v ≥ 60. Jika kedua ruas dikalikan 2, pertidaksamaan menjadi:",
+                        pilihan: [
+                            "2v < 120",
+                            "2v ≥ 120 (tanda tetap karena dikali bilangan positif)",
+                            "2v ≤ 120",
+                            "2v > 120"
+                        ],
+                        jawaban: 1
+                    },
+                    {
+                        pertanyaan: "Jumlah peserta seminar (n) kurang dari 100 orang, n < 100. Jika pertidaksamaan ini dikalikan -1, maka:",
+                        pilihan: [
+                            "-n < -100",
+                            "-n ≤ -100",
+                            "-n ≥ -100",
+                            "-n > -100 (tanda berubah)"
+                        ],
+                        jawaban: 3
+                    },
+                    {
+                        pertanyaan: "Nilai ujian (x) harus lebih dari sama dengan 75, x ≥ 75. Jika kedua ruas dibagi 5, pertidaksamaan menjadi:",
+                        pilihan: [
+                            "x/5 ≤ 15",
+                            "x/5 < 15",
+                            "x/5 > 15",
+                            "x/5 ≥ 15 (tanda tetap)"
+                        ],
+                        jawaban: 3
+                    },
+                    {
+                        pertanyaan: "Tinggi badan atlet basket (h) minimal 180 cm, h ≥ 180. Operasi mana yang TIDAK mengubah tanda pertidaksamaan?",
+                        pilihan: [
+                            "Kedua ruas dikalikan -2",
+                            "Kedua ruas dibagi -10",
+                            "Kedua ruas dikurangi 50 (operasi penjumlahan/pengurangan tidak mengubah tanda)",
+                            "Kedua ruas dikalikan -1/2"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Berat badan ideal (w) kurang dari sama dengan 70 kg, w ≤ 70. Jika kedua ruas dikalikan -3, maka:",
+                        pilihan: [
+                            "-3w ≤ -210",
+                            "-3w < -210",
+                            "-3w ≥ -210 (tanda berubah)",
+                            "-3w = -210"
+                        ],
+                        jawaban: 2
+                    }
+                ]
+            },
+            level2: {
+                title: "Level 2: Menengah",
+                subtitle: "Jenis Solusi: Terbatas, Tidak Terbatas, Tidak Ada Solusi",
+                waktu: 1200,
+                soal: [
+                    {
+                        pertanyaan: "Seorang petani menanam padi (x hektar) dan jagung (y hektar) dengan lahan maksimal 10 hektar: x + y ≤ 10, x ≥ 0, y ≥ 0. Daerah solusi sistem ini bersifat:",
+                        pilihan: [
+                            "Tidak terbatas (unbounded)",
+                            "Tidak ada solusi",
+                            "Terbatas (bounded) - berbentuk segitiga tertutup",
+                            "Berupa garis lurus"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Toko online harus mengirim minimal 50 paket per hari: 2x + 3y ≥ 50, x ≥ 0, y ≥ 0 (x = motor, y = mobil). Daerah solusi sistem ini:",
+                        pilihan: [
+                            "Terbatas di kuadran I",
+                            "Tidak ada solusi",
+                            "Tidak terbatas (unbounded) - memanjang tanpa batas ke kanan atas",
+                            "Berupa titik tunggal"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Sistem pertidaksamaan: x + y ≤ 5, x + y ≥ 10, x ≥ 0, y ≥ 0. Jenis solusi sistem ini adalah:",
+                        pilihan: [
+                            "Terbatas",
+                            "Tidak terbatas",
+                            "Tidak ada solusi (kontradiksi: tidak mungkin x+y ≤ 5 dan ≥ 10 bersamaan)",
+                            "Solusi tunggal"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Restoran memiliki batasan: x + 2y ≤ 20 (kapasitas dapur), 3x + y ≤ 30 (bahan baku), x ≥ 0, y ≥ 0. Daerah solusi berbentuk:",
+                        pilihan: [
+                            "Tidak ada solusi",
+                            "Terbatas - segi empat di kuadran I",
+                            "Tidak terbatas",
+                            "Garis lurus"
+                        ],
+                        jawaban: 1
+                    },
+                    {
+                        pertanyaan: "Gym membuka kelas yoga (x orang) dan zumba (y orang): x ≥ 20, y ≥ 15, x + y ≥ 50, x ≥ 0, y ≥ 0. Daerah solusi sistem ini:",
+                        pilihan: [
+                            "Terbatas di area kecil",
+                            "Tidak ada solusi karena bertentangan",
+                            "Tidak terbatas - dapat menampung peserta tanpa batas atas",
+                            "Berupa titik"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Sistem: 2x - y ≥ 4, 2x - y ≤ 1, x ≥ 0, y ≥ 0. Sistem ini memiliki:",
+                        pilihan: [
+                            "Solusi terbatas",
+                            "Tidak ada solusi (2x - y tidak bisa ≥ 4 dan ≤ 1 bersamaan)",
+                            "Solusi tidak terbatas",
+                            "Solusi tunggal"
+                        ],
+                        jawaban: 1
+                    },
+                    {
+                        pertanyaan: "Pabrik sepatu produksi pria (x) dan wanita (y): x + y ≤ 100, 2x + y ≤ 150, x ≥ 0, y ≥ 0. Daerah solusi:",
+                        pilihan: [
+                            "Tidak terbatas ke semua arah",
+                            "Tidak ada solusi",
+                            "Berupa garis",
+                            "Terbatas - segi empat di kuadran I dengan titik pojok tertentu"
+                        ],
+                        jawaban: 3
+                    },
+                    {
+                        pertanyaan: "Kafe harus menjual minimal 30 minuman per hari: x + y ≥ 30 (kopi dan teh), x ≥ 0, y ≥ 0. Daerah solusi:",
+                        pilihan: [
+                            "Terbatas bentuk segitiga kecil",
+                            "Tidak terbatas - dimulai dari garis x + y = 30 memanjang ke kanan atas",
+                            "Tidak ada solusi",
+                            "Berupa garis saja"
+                        ],
+                        jawaban: 1
+                    },
+                    {
+                        pertanyaan: "Sistem: x ≥ 0, y ≥ 0, x ≤ 5, y ≤ 8, x + y ≥ 15. Sistem ini memiliki solusi yang:",
+                        pilihan: [
+                            "Terbatas - segi empat kecil",
+                            "Tidak terbatas",
+                            "Tidak ada - karena x maks 5, y maks 8, tapi x+y harus ≥ 15 (5+8=13<15)",
+                            "Solusi tunggal"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Developer aplikasi mengerjakan mobile (x) dan web (y): 3x + 2y ≥ 24, x ≥ 0, y ≥ 0. Karakteristik daerah solusi:",
+                        pilihan: [
+                            "Tidak ada solusi karena batasan terlalu ketat",
+                            "Terbatas di area kecil kuadran I",
+                            "Tidak terbatas - dapat mengerjakan proyek tanpa batas maksimal",
+                            "Berupa titik tunggal"
+                        ],
+                        jawaban: 2
+                    }
+                ]
+            },
+            level3: {
+                title: "Level 3: Lanjut",
+                subtitle: "Analisis Kompleks: Operasi & Jenis Solusi",
+                waktu: 1800,
+                soal: [
+                    {
+                        pertanyaan: "Perusahaan furniture: 2x + 3y ≤ 60 (kayu), 4x + 2y ≤ 80 (pekerja), x ≥ 5 (minimal meja), y ≥ 3 (minimal kursi). Jika pertidaksamaan pertama dikalikan -1, tanda menjadi -2x - 3y ≥ -60. Daerah solusi sistem asli adalah:",
+                        pilihan: [
+                            "Tidak ada solusi karena kontradiksi",
+                            "Tidak terbatas",
+                            "Terbatas - segi empat dengan batasan jelas di keempat sisi",
+                            "Garis lurus"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Sistem: 3x + 4y ≥ 48, 3x + 4y ≤ 24, x ≥ 0, y ≥ 0. Analisis sistem ini menunjukkan:",
+                        pilihan: [
+                            "Solusi terbatas",
+                            "Tidak ada solusi - 3x+4y tidak bisa ≥ 48 dan ≤ 24 bersamaan (kontradiksi)",
+                            "Solusi tidak terbatas",
+                            "Solusi berupa garis"
+                        ],
+                        jawaban: 1
+                    },
+                    {
+                        pertanyaan: "Startup tech: x + 2y ≥ 10 (target minimal produk), 2x + y ≥ 12 (target revenue), x ≥ 0, y ≥ 0. Jika pertidaksamaan pertama dikalikan -2 menjadi -2x - 4y ≤ -20, daerah solusi sistem asli:",
+                        pilihan: [
+                            "Terbatas di area kecil",
+                            "Tidak terbatas - memenuhi target minimal tapi tidak ada batas maksimal",
+                            "Tidak ada solusi",
+                            "Berupa titik"
+                        ],
+                        jawaban: 1
+                    },
+                    {
+                        pertanyaan: "Klinik: x + y ≤ 50 (kapasitas), 2x + 3y ≥ 90 (target pendapatan), x ≥ 0, y ≥ 0. Untuk memeriksa solusi, coba titik (20, 20): 20+20=40 ≤ 50 ✓, tetapi 2(20)+3(20)=100 ≥ 90 ✓. Sistem ini memiliki:",
+                        pilihan: [
+                            "Solusi terbatas - ada irisan antara kedua pertidaksamaan",
+                            "Tidak ada solusi",
+                            "Solusi tidak terbatas",
+                            "Solusi tunggal"
+                        ],
+                        jawaban: 0
+                    },
+                    {
+                        pertanyaan: "Pertidaksamaan -5x + 3y ≤ 15. Jika dibagi -1 (operasi mengubah tanda), menjadi 5x - 3y ≥ -15. Dalam konteks produksi barang A (x) dan B (y), perubahan ini menunjukkan:",
+                        pilihan: [
+                            "Batasan menjadi lebih longgar",
+                            "Daerah solusi berubah total - yang tadinya di satu sisi garis, pindah ke sisi lain",
+                            "Tidak ada perubahan",
+                            "Solusi menjadi tidak ada"
+                        ],
+                        jawaban: 1
+                    },
+                    {
+                        pertanyaan: "Sistem: x ≤ 10, y ≤ 15, x + y ≥ 30, x ≥ 0, y ≥ 0. Cek: jika x=10 dan y=15, maka x+y=25 < 30 (tidak memenuhi). Sistem ini:",
+                        pilihan: [
+                            "Memiliki solusi terbatas",
+                            "Memiliki solusi tidak terbatas",
+                            "Tidak ada solusi - x maks 10, y maks 15, tapi x+y harus ≥ 30 (mustahil)",
+                            "Memiliki solusi tunggal"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Event organizer: 4x + 5y ≥ 100 (target tiket), x ≥ 10 (minimal VIP), y ≥ 15 (minimal reguler). Jika pertidaksamaan pertama dikalikan -1/5 menjadi -4x/5 - y ≤ -20, sistem asli memiliki daerah solusi:",
+                        pilihan: [
+                            "Terbatas",
+                            "Tidak ada solusi karena bertentangan",
+                            "Tidak terbatas - bisa jual tiket tanpa batas atas",
+                            "Berupa garis"
+                        ],
+                        jawaban: 2
+                    },
+                    {
+                        pertanyaan: "Sistem: 2x + y ≤ 20, x + 2y ≤ 20, x ≥ 8, y ≥ 8, x ≥ 0, y ≥ 0. Cek titik (8,8): 2(8)+8=24 > 20 ✗. Sistem ini:",
+                        pilihan: [
+                            "Memiliki solusi terbatas",
+                            "Tidak ada solusi - titik (8,8) harus dipenuhi tapi melanggar batasan",
+                            "Memiliki solusi tidak terbatas",
+                            "Memiliki tepat satu solusi"
+                        ],
+                        jawaban: 1
+                    },
+                    {
+                        pertanyaan: "Pabrik tekstil: 3x + 2y ≥ 36 (target produksi), x + y ≤ 50 (kapasitas mesin), x ≥ 0, y ≥ 0. Operasi mengalikan pertidaksamaan pertama dengan -1 menghasilkan -3x - 2y ≤ -36. Daerah solusi sistem asli:",
+                        pilihan: [
+                            "Terbatas - ada batas bawah (≥ 36) dan batas atas (≤ 50)",
+                            "Tidak terbatas - hanya ada batas bawah",
+                            "Tidak ada solusi",
+                            "Berupa garis lurus"
+                        ],
+                        jawaban: 0
+                    },
+                    {
+                        pertanyaan: "Sistem kompleks: x ≥ 5, y ≥ 8, x + y ≤ 10, x ≥ 0, y ≥ 0. Jika x minimal 5 dan y minimal 8, maka x+y minimal 13. Tetapi x+y harus ≤ 10. Sistem ini:",
+                        pilihan: [
+                            "Memiliki solusi terbatas sangat kecil",
+                            "Tidak ada solusi - kontradiksi logis (x+y ≥ 13 vs x+y ≤ 10)",
+                            "Memiliki solusi tidak terbatas",
+                            "Memiliki solusi tunggal di (5, 5)"
+                        ],
+                        jawaban: 1
+                    }
+                ]
+            }
+        };
+
+        var state = {
+            aqAwal: '',
+            nama: '',
+            stage: 'intro',
+            currentLevel: 1,
+            currentQuestion: 0,
+            answers: {},
+            scores: { level1: 0, level2: 0, level3: 0 },
+            timeLeft: 0,
+            timerInterval: null,
+            cheatingCount: 0,
+            isSubmitting: false
+        };
+
+        function startTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            
+            state.timerInterval = setInterval(function() {
+                state.timeLeft--;
+                
+                if (state.timeLeft <= 0) {
+                    clearInterval(state.timerInterval);
+                    handleNextLevel();
+                }
+                
+                render();
+            }, 1000);
+        }
+
+        function formatTime(seconds) {
+            var mins = Math.floor(seconds / 60);
+            var secs = seconds % 60;
+            return mins + ':' + (secs < 10 ? '0' : '') + secs;
+        }
+
+        function calculateScore(level) {
+            var levelData = soalData['level' + level];
+            var correct = 0;
+            
+            for (var i = 0; i < levelData.soal.length; i++) {
+                var userAnswer = state.answers['level' + level + '_q' + i];
+                if (userAnswer === levelData.soal[i].jawaban) {
+                    correct++;
+                }
+            }
+            
+            return (correct / levelData.soal.length) * 100;
+        }
+
+        function handleNextLevel() {
+            clearInterval(state.timerInterval);
+            state.scores['level' + state.currentLevel] = calculateScore(state.currentLevel);
+            
+            if (state.currentLevel < 3) {
+                state.currentLevel++;
+                state.currentQuestion = 0;
+                state.timeLeft = soalData['level' + state.currentLevel].waktu;
+                startTimer();
+                render();
+            } else {
+                state.stage = 'result';
+                render();
+            }
+        }
+
+        function getAQAkhir(avgScore) {
+            if (avgScore >= 80) {
+                return "Climbers";
+            } else if (avgScore >= 60) {
+                return "Campers";
+            } else {
+                return "Quitters";
+            }
+        }
+
+        function getStatusAQ(aqAwal, aqAkhir) {
+            var levelAQ = {
+                "Quitters": 1,
+                "Campers": 2,
+                "Climbers": 3
+            };
+            
+            var levelAwal = levelAQ[aqAwal];
+            var levelAkhir = levelAQ[aqAkhir];
+            
+            if (levelAkhir > levelAwal) {
+                return {
+                    status: "Meningkat",
+                    icon: "📈",
+                    color: "bg-green-500/30",
+                    message: "Selamat! AQ Anda meningkat dari " + aqAwal + " ke " + aqAkhir + ". Terus pertahankan semangat belajar Anda!"
+                };
+            } else if (levelAkhir === levelAwal) {
+                return {
+                    status: "Tetap",
+                    icon: "➡️",
+                    color: "bg-blue-500/30",
+                    message: "AQ Anda tetap di level " + aqAkhir + ". Tingkatkan usaha Anda untuk mencapai level yang lebih tinggi!"
+                };
+            } else {
+                return {
+                    status: "Menurun",
+                    icon: "📉",
+                    color: "bg-red-500/30",
+                    message: "AQ Anda menurun dari " + aqAwal + " ke " + aqAkhir + ". Jangan menyerah! Terus berlatih dan tingkatkan pemahaman Anda."
+                };
+            }
+        }
+
+        function getRecommendation() {
+            var avgScore = (state.scores.level1 + state.scores.level2 + state.scores.level3) / 3;
+            
+            if (avgScore >= 80) {
+                return "Luar biasa! Pemahaman Anda tentang operasi pertidaksamaan dan jenis solusi sangat baik. Anda siap untuk materi program linear dan optimasi.";
+            } else if (avgScore >= 60) {
+                return "Bagus! Anda memahami konsep dasar dengan baik. Tingkatkan pemahaman tentang perubahan tanda dan identifikasi jenis solusi untuk hasil lebih optimal.";
+            } else {
+                return "Perlu peningkatan. Fokus pada aturan perubahan tanda saat mengalikan/membagi bilangan negatif, dan cara mengenali solusi terbatas, tidak terbatas, atau tidak ada solusi. Latihan lebih banyak akan membantu.";
+            }
+        }
+
+        function setupAntiCheating() {
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden && state.stage === 'test') {
+                    state.cheatingCount++;
+                }
+            });
+        }
+
+        function submitToSheet() {
+            if (state.isSubmitting) return;
+            
+            if (GOOGLE_SCRIPT_URL === 'GANTI_DENGAN_URL_ANDA') {
+                alert('❌ ERROR: URL Google Apps Script belum diatur!\n\nSilakan buka file HTML ini dengan text editor dan ganti:\nGANTI_DENGAN_URL_ANDA\n\ndengan URL Google Apps Script Anda.');
+                return;
+            }
+            
+            state.isSubmitting = true;
+            render();
+
+            var avgScore = (state.scores.level1 + state.scores.level2 + state.scores.level3) / 3;
+            var aqAkhir = getAQAkhir(avgScore);
+            var statusAQ = getStatusAQ(state.aqAwal, aqAkhir);
+            
+            var url = GOOGLE_SCRIPT_URL + 
+                '?timestamp=' + encodeURIComponent(new Date().toLocaleString('id-ID')) +
+                '&aqAwal=' + encodeURIComponent(state.aqAwal) +
+                '&nama=' + encodeURIComponent(state.nama) +
+                '&level1=' + encodeURIComponent(state.scores.level1.toFixed(2)) +
+                '&level2=' + encodeURIComponent(state.scores.level2.toFixed(2)) +
+                '&level3=' + encodeURIComponent(state.scores.level3.toFixed(2)) +
+                '&ratarata=' + encodeURIComponent(avgScore.toFixed(2)) +
+                '&aqAkhir=' + encodeURIComponent(aqAkhir) +
+                '&statusAQ=' + encodeURIComponent(statusAQ.status) +
+                '&pelanggaran=' + encodeURIComponent(state.cheatingCount);
+
+            console.log('Mengirim ke URL:', url);
+
+            fetch(url, { 
+                method: 'GET',
+                redirect: 'follow'
+            })
+            .then(function(response) {
+                console.log('Response status:', response.status);
+                return response.text();
+            })
+            .then(function(data) {
+                console.log('Response data:', data);
+                alert('✅ Data berhasil dikirim ke Google Spreadsheet!\n\nAQ Awal: ' + state.aqAwal + '\nNama: ' + state.nama + '\nRata-rata: ' + avgScore.toFixed(1) + '%\nAQ Akhir: ' + aqAkhir + '\nStatus: ' + statusAQ.status);
+                state.isSubmitting = false;
+                render();
+            })
+            .catch(function(error) {
+                console.error('Error:', error);
+                alert('⚠️ Terjadi kesalahan saat mengirim data.\n\nError: ' + error.message + '\n\nCek console browser (F12) untuk detail.');
+                state.isSubmitting = false;
+                render();
+            });
+        }
+
+        function renderIntro() {
+            var html = '<div class="min-h-screen flex items-center justify-center p-4">' +
+                '<div class="max-w-xl w-full bg-white/10 backdrop-blur-lg rounded-3xl p-8 shadow-2xl border border-white/20">' +
+                    '<div class="text-center mb-8">' +
+                        '<div class="w-20 h-20 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full mx-auto mb-4 flex items-center justify-center">' +
+                            '<svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>' +
+                            '</svg>' +
+                        '</div>' +
+                        '<h1 class="text-4xl font-bold text-white mb-2">Tes Numerasi</h1>' +
+                        '<h2 class="text-xl text-blue-200 mb-1">Operasi & Solusi Pertidaksamaan</h2>' +
+                        '<p class="text-blue-300 text-sm">Perubahan Tanda & Jenis Solusi SPtLDV</p>' +
+                    '</div>' +
+                    '<div class="bg-white/20 rounded-2xl p-6 mb-6">' +
+                        '<h3 class="text-white font-bold mb-3 flex items-center">' +
+                            '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>' +
+                            '</svg>' +
+                            'Petunjuk Pengerjaan:' +
+                        '</h3>' +
+                        '<ul class="text-white text-sm space-y-2 list-disc list-inside">' +
+                            '<li>Tes terdiri dari 3 level dengan total 30 soal</li>' +
+                            '<li>Level 1: 10 soal (20 menit) - Operasi & Perubahan Tanda</li>' +
+                            '<li>Level 2: 10 soal (20 menit) - Jenis Solusi</li>' +
+                            '<li>Level 3: 10 soal (30 menit) - Analisis Kompleks</li>' +
+                            '<li>Hindari berpindah tab/window selama tes</li>' +
+                            '<li>Hasil otomatis tersimpan di Google Spreadsheet</li>' +
+                        '</ul>' +
+                    '</div>' +
+                    '<div class="mb-6">' +
+                        '<label class="block text-white mb-2 font-semibold">Jenis AQ Awal Anda:</label>' +
+                        '<select id="aqAwalInput" class="w-full px-4 py-3 rounded-xl bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-yellow-400 mb-4">' +
+                            '<option value="">-- Pilih Jenis AQ --</option>' +
+                            '<option value="Quitters">Quitters (Mudah Menyerah)</option>' +
+                            '<option value="Campers">Campers (Cukup Puas)</option>' +
+                            '<option value="Climbers">Climbers (Pantang Menyerah)</option>' +
+                        '</select>' +
+                        '<label class="block text-white mb-2 font-semibold">Nama Lengkap:</label>' +
+                        '<input type="text" id="namaInput" placeholder="Masukkan nama Anda" ' +
+                            'class="w-full px-4 py-3 rounded-xl bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-yellow-400 placeholder-white/50">' +
+                    '</div>' +
+                    '<button onclick="handleStartTest()" class="w-full bg-gradient-to-r from-green-400 to-blue-500 text-white font-bold py-4 rounded-xl hover:shadow-lg transform hover:scale-105 transition-all flex items-center justify-center">' +
+                        '<svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>' +
+                            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>' +
+                        '</svg>' +
+                        'Mulai Tes' +
+                    '</button>' +
+                    '<p class="text-center text-white/60 text-xs mt-4">Pastikan koneksi internet stabil</p>' +
+                '</div>' +
+            '</div>';
+            return html;
+        }
+
+        function renderTest() {
+            var levelData = soalData['level' + state.currentLevel];
+            var currentSoal = levelData.soal[state.currentQuestion];
+            var progress = ((state.currentQuestion + 1) / levelData.soal.length) * 100;
+
+            var html = '<div class="min-h-screen py-8">' +
+                '<div class="max-w-4xl mx-auto mb-6">' +
+                    '<div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">' +
+                        '<div class="text-center mb-4">' +
+                            '<h2 class="text-2xl font-bold text-white mb-1">' + levelData.title + '</h2>' +
+                            '<p class="text-blue-200 text-sm">' + levelData.subtitle + '</p>' +
+                        '</div>' +
+                        '<div class="flex justify-between items-center mb-3">' +
+                            '<div class="text-white font-bold">⏱️ Waktu Tersisa</div>' +
+                            '<div class="flex items-center text-yellow-300 font-mono text-lg">' +
+                                '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                                    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>' +
+                                '</svg>' +
+                                formatTime(state.timeLeft) +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="w-full bg-white/20 rounded-full h-2">' +
+                            '<div class="bg-gradient-to-r from-yellow-400 to-orange-500 h-2 rounded-full transition-all" style="width: ' + progress + '%"></div>' +
+                        '</div>' +
+                        '<p class="text-white text-sm mt-2">Soal ' + (state.currentQuestion + 1) + ' dari ' + levelData.soal.length + '</p>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="max-w-2xl mx-auto">' +
+                    '<div class="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 mb-4">' +
+                        '<p class="text-white text-lg mb-6 leading-relaxed">' + currentSoal.pertanyaan + '</p>' +
+                        '<div class="space-y-3">';
+
+            currentSoal.pilihan.forEach(function(pilihan, index) {
+                var isSelected = state.answers['level' + state.currentLevel + '_q' + state.currentQuestion] === index;
+                html += '<button onclick="handleAnswer(' + index + ')" class="w-full p-4 rounded-xl text-left transition-all ' + 
+                    (isSelected ? 'bg-gradient-to-r from-yellow-400 to-orange-500 text-white shadow-lg scale-105' : 'bg-white/20 text-white hover:bg-white/30') + '">' +
+                    '<span class="font-bold mr-3">' + String.fromCharCode(65 + index) + '.</span>' +
+                    pilihan +
+                    '</button>';
+            });
+
+            html += '</div></div>' +
+                '<div class="flex gap-3">';
+            
+            if (state.currentQuestion > 0) {
+                html += '<button onclick="handlePrevious()" class="flex-1 bg-white/20 text-white py-3 rounded-xl hover:bg-white/30 transition-all">← Sebelumnya</button>';
+            }
+
+            var btnText = state.currentQuestion < levelData.soal.length - 1 ? 'Selanjutnya →' : 
+                         state.currentLevel < 3 ? 'Ke Level Berikutnya →' : 'Selesai →';
+            
+            html += '<button onclick="handleNext()" class="flex-1 bg-gradient-to-r from-green-400 to-blue-500 text-white py-3 rounded-xl hover:shadow-lg font-bold">' + 
+                btnText + '</button>' +
+                '</div></div></div>';
+
+            return html;
+        }
+
+        function renderResult() {
+            var avgScore = (state.scores.level1 + state.scores.level2 + state.scores.level3) / 3;
+            var aqAkhir = getAQAkhir(avgScore);
+            var statusAQ = getStatusAQ(state.aqAwal, aqAkhir);
+            var recommendation = getRecommendation();
+            var bgColor = avgScore >= 80 ? 'bg-green-500/30' : avgScore >= 60 ? 'bg-yellow-500/30' : 'bg-red-500/30';
+
+            var html = '<div class="min-h-screen flex items-center justify-center">' +
+                '<div class="max-w-md w-full bg-white/10 backdrop-blur-lg rounded-3xl p-8 shadow-2xl border border-white/20">' +
+                    '<div class="text-center mb-6">' +
+                        '<div class="w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full mx-auto mb-4 flex items-center justify-center">' +
+                            '<svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                                '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>' +
+                            '</svg>' +
+                        '</div>' +
+                        '<h1 class="text-3xl font-bold text-white mb-2">Hasil Tes</h1>' +
+                        '<p class="text-blue-200 text-sm">AQ Awal: ' + state.aqAwal + '</p>' +
+                        '<p class="text-blue-200">' + state.nama + '</p>' +
+                    '</div>' +
+                    
+                    '<div class="rounded-2xl p-4 mb-6 ' + statusAQ.color + '">' +
+                        '<h3 class="text-white font-bold mb-2 text-center">' + statusAQ.icon + ' Status AQ: ' + statusAQ.status + '</h3>' +
+                        '<p class="text-white text-sm text-center mb-2">AQ Akhir: <span class="font-bold">' + aqAkhir + '</span></p>' +
+                        '<p class="text-white text-sm leading-relaxed">' + statusAQ.message + '</p>' +
+                    '</div>' +
+                    
+                    '<div class="space-y-4 mb-6">';
+
+            var levels = ['Pemula', 'Menengah', 'Lanjut'];
+            for (var i = 1; i <= 3; i++) {
+                html += '<div class="bg-white/20 rounded-2xl p-4">' +
+                    '<div class="flex justify-between items-center mb-2">' +
+                        '<span class="text-white">Level ' + i + ' (' + levels[i-1] + ')</span>' +
+                        '<span class="text-yellow-300 font-bold">' + state.scores['level' + i].toFixed(1) + '%</span>' +
+                    '</div>' +
+                    '<div class="w-full bg-white/20 rounded-full h-2">' +
+                        '<div class="bg-gradient-to-r from-green-400 to-blue-500 h-2 rounded-full" style="width: ' + state.scores['level' + i] + '%"></div>' +
+                    '</div>' +
+                '</div>';
+            }
+
+            html += '<div class="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-4 text-center">' +
+                '<p class="text-white text-sm mb-1">Rata-rata Skor</p>' +
+                '<p class="text-white text-4xl font-bold">' + avgScore.toFixed(1) + '%</p>' +
+            '</div></div>' +
+            '<div class="rounded-2xl p-4 mb-6 ' + bgColor + '">' +
+                '<h3 class="text-white font-bold mb-2">📋 Rekomendasi:</h3>' +
+                '<p class="text-white text-sm leading-relaxed">' + recommendation + '</p>' +
+            '</div>';
+
+            if (state.cheatingCount > 0) {
+                html += '<div class="bg-red-500/30 rounded-2xl p-4 mb-6">' +
+                    '<p class="text-white text-sm">⚠️ Terdeteksi ' + state.cheatingCount + ' kali pelanggaran (membuka tab lain)</p>' +
+                '</div>';
+            }
+
+            html += '<button onclick="submitToSheet()" ' + (state.isSubmitting ? 'disabled' : '') + 
+                ' class="w-full bg-gradient-to-r from-green-400 to-blue-500 text-white font-bold py-4 rounded-xl hover:shadow-lg transform hover:scale-105 transition-all flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed">';
+            
+            if (state.isSubmitting) {
+                html += '<div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>Mengirim...';
+            } else {
+                html += '<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>' +
+                    '</svg>Kirim ke Spreadsheet';
+            }
+
+            html += '</button>' +
+                '<p class="text-center text-white/60 text-xs mt-4">Data akan tersimpan di Google Spreadsheet guru</p>' +
+            '</div></div>';
+
+            return html;
+        }
+
+        function render() {
+            var app = document.getElementById('app');
+            if (state.stage === 'intro') {
+                app.innerHTML = renderIntro();
+            } else if (state.stage === 'test') {
+                app.innerHTML = renderTest();
+            } else if (state.stage === 'result') {
+                app.innerHTML = renderResult();
+            }
+        }
+
+        window.handleStartTest = function() {
+            var aqAwalInput = document.getElementById('aqAwalInput');
+            var namaInput = document.getElementById('namaInput');
+            state.aqAwal = aqAwalInput.value.trim();
+            state.nama = namaInput.value.trim();
+            
+            if (state.aqAwal === '') {
+                alert('Silakan pilih jenis AQ awal Anda terlebih dahulu!');
+                return;
+            }
+            
+            if (state.nama === '') {
+                alert('Silakan masukkan nama Anda terlebih dahulu!');
+                return;
+            }
+            
+            state.stage = 'test';
+            state.timeLeft = soalData.level1.waktu;
+            startTimer();
+            render();
+        };
+
+        window.handleAnswer = function(answerIndex) {
+            state.answers['level' + state.currentLevel + '_q' + state.currentQuestion] = answerIndex;
+            render();
+        };
+
+        window.handlePrevious = function() {
+            if (state.currentQuestion > 0) {
+                state.currentQuestion--;
+                render();
+            }
+        };
+
+        window.handleNext = function() {
+            var levelData = soalData['level' + state.currentLevel];
+            if (state.currentQuestion < levelData.soal.length - 1) {
+                state.currentQuestion++;
+                render();
+            } else {
+                handleNextLevel();
+            }
+        };
+
+        window.submitToSheet = submitToSheet;
+
+        setupAntiCheating();
+        render();
+    </script>
+</body>
+</html>
